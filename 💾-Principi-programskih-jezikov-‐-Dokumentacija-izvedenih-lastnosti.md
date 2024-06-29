@@ -221,7 +221,9 @@ Ena prvih stvari, ki smo jih implementirali, je bil stranski meni(sidebar) z iko
                 )
 }
 ```
+
 **Definiranje Vsebinskih Zavihkov**
+
 Vsak zavihek smo zasnovali tako, da prikazuje različne podatke, kot so uporabniki, trgovine, recepti itd. Spodaj je primer, kako smo definirali vsebino za zavihek `Users`:
 ```js
 @Composable
@@ -250,6 +252,7 @@ fun UsersContent(users: MutableList<User>) {
 ```
 
 **Oblikovanje kartic za prikaz podatkov**
+
 Za prikaz podatkov smo uporabili kartice. Kartice smo zasnovali tako, da omogočajo ogled in urejanje podatkov. 
 ```js
 @Composable
@@ -389,6 +392,7 @@ fun AddUserContent(onAddUser: (User) -> Unit) {
 }
 
 ```
+
 **Prikazovanje generatorja podatkov**
 
 Prav tako smo vključili generator podatkov, ki omogoča uporabnikom, da generirajo naključne podatke za različne tabele. To smo izvedli z uporabo knjižnice `Faker` in preprostih obrazcev za določanje števila in obsega generiranih podatkov.
