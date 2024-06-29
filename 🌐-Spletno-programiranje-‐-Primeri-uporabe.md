@@ -38,6 +38,11 @@
 8. Za ogled nakupovalnega seznam se pomaknemo na Domov stran. To lahko storimo s klikom na gumb "Domov" na levi strani aplikacije
 9. Ko smo na domači strani, kliknemo na gumb z nakupovalnim vozičkom in se nam odpre nakupovalni seznam
 
+## Dodajanje komentarjev in ocenjevanje receptov
+1. Kliknemo na recept in se pomaknemo do dna recepta, kjer vidimo komentarje od drugih uporabnikov in vnosno polje za dodajanje komentarjev. Vidimo tudi 2 zvezdic, kjer lahko s klikom na zvezdico ocenimo recept
+3. V vnosno polje lahko vneseno komentar in nato kliknemo na gumb, v katerem piše "Objavi"
+4. S klikom na gumb "Objavi" se doda naš komentar
+
 
 
 
