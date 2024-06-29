@@ -1,5 +1,5 @@
 # Wiki
-* [O nas](https://github.com/RDister/TC-Dokumentacija/wiki/Domov)
+* [O nas](https://github.com/RDister/TC-Dokumentacija/wiki/O-nas)
 
 * [Projektne specifikacije](https://github.com/RDister/TC-Dokumentacija/wiki/1.-Projektne-specifikacije)
 
