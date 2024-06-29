@@ -25,6 +25,4 @@
 ## 📂 Sistemska administracija
 * [Dokumentacija izvedenih lastnosti](https://github.com/RDister/TC-Dokumentacija/wiki/7.-%F0%9F%93%82-Sistemska-administracija-(Dokumentacija-izvedenih-lastnosti))
 
-* [Navodila za in prijavo v sistem](https://github.com/RDister/TC-Dokumentacija/wiki/2.-Navodila-za-namestitev-in-prijavo)
-
-* [Primeri uporabe](https://github.com/RDister/TC-Dokumentacija/wiki/2.-Navodila-za-namestitev-in-prijavo)
+* [Navodila za prijavo v sistem](https://github.com/RDister/TC-Dokumentacija/wiki/2.-Navodila-za-namestitev-in-prijavo)
