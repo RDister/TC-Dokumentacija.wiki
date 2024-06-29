@@ -8,7 +8,7 @@
 
 * [Navodila za namestitev in prijavo](https://github.com/RDister/TC-Dokumentacija/wiki/%F0%9F%8C%90-Spletno-programiranje-%E2%80%90-Navodila-za-namestitev-in-prijavo)
 
-* [Primeri uporabe](https://github.com/RDister/TC-Dokumentacija/wiki/2.-Navodila-za-namestitev-in-prijavo)
+* [Primeri uporabe](https://github.com/RDister/TC-Dokumentacija/wiki/%F0%9F%8C%90-Spletno-programiranje-%E2%80%90-Primeri-uporabe)
 
 ## 💻 Prevajanje programskih jezikov 
 * [Dokumentacija izvedenih lastnosti](https://github.com/RDister/TC-Dokumentacija/wiki/5.-%F0%9F%92%BB-Prevajanje-programskih-jezikov-(Dokumentacija-izvedenih-lastnosti))
