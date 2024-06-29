@@ -201,6 +201,7 @@ Veliko težav smo imeli pri izgradnji imageov za čelni del, saj je slika bila v
 
 # 2. Projektna naloga-Azure (SA)
 
+
 ## Vzpostavitev Docker Hub container registry-ja
 
 ## Omogočanje uporabe webhook-a
