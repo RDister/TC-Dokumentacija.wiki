@@ -181,4 +181,308 @@ Pri ustvarjanju funkcij za strganje podatkov smo poskrbeli, da so naši algoritm
 
 # Vmesnik
 
+## Implementacijo uporabniškega vmesnika
+
+Za naš projekt smo uporabili `Jetpack Compose` za izdelavo namizne aplikacije z grafičnim vmesnikom. Cilj je bil izdelati uporabniški vmesnik, ki bo služil kot upravljavec podatkovne baze. V tem delu projekta še nismo imeli funkcionalnosti za upravljanje podatkovne baze preko spletnih storitev, zato smo uporabljali lokalne spremenljivke za prikazovanje in urejanje podatkov.
+
+**Struktura projekta**
+
+Najprej smo vzpostavili osnovno strukturo projekta in definirali glavne komponente vmesnika. To vključuje zavihke za različne kategorije podatkov in pripadajoče ikone. Zagon aplikacije in definiranje glavnega okna sta izvedena z naslednjo kodo:
+```js
+fun main() = application {
+    Window(onCloseRequest = ::exitApplication, title = "Compose Database Admin", resizable = true) {
+        App()
+    }
+}
+```
+
+**Implementacija stranskega menija(sidebar) z ikonami**
+
+Ena prvih stvari, ki smo jih implementirali, je bil stranski meni(sidebar) z ikonami za vsak zavihek. To uporabnikom omogoča premikanje med različnimi vrstami podatkov. 
+```js
+ Column {
+                IconButtonWithText(
+                    icon = Icons.Default.PersonAdd,
+                    text = "Add User",
+                    onClick = { selectedTab = "Add User" },
+                    selected = selectedTab == "Add User"
+                )
+                IconButtonWithText(
+                    icon = Icons.Default.Person,
+                    text = "Users",
+                    onClick = { selectedTab = "Users" },
+                    selected = selectedTab == "Users"
+                )
+                IconButtonWithText(
+                    icon = Icons.Outlined.AddBusiness,
+                    text = "Add Store",
+                    onClick = { selectedTab = "Add Store" },
+                    selected = selectedTab == "Add Store"
+                )
+}
+```
+**Definiranje Vsebinskih Zavihkov**
+Vsak zavihek smo zasnovali tako, da prikazuje različne podatke, kot so uporabniki, trgovine, recepti itd. Spodaj je primer, kako smo definirali vsebino za zavihek `Users`:
+```js
+@Composable
+fun UsersContent(users: MutableList<User>) {
+    var selectedUserIndex by remember { mutableStateOf<Int?>(null) }
+
+    LazyVerticalGrid(
+        columns = GridCells.Adaptive(minSize = 200.dp),
+        modifier = Modifier.fillMaxSize().padding(16.dp)
+    ) {
+        items(users.size) { index ->
+            UserCard(
+                user = users[index],
+                isSelected = index == selectedUserIndex,
+                onClick = { selectedUserIndex = index },
+                onSave = { newUsername ->
+                    val updatedUser = users[index].copy(username = newUsername)
+                    users[index] = updatedUser
+                    selectedUserIndex = null
+                }
+            )
+        }
+    }
+}
+
+```
+
+**Oblikovanje kartic za prikaz podatkov**
+Za prikaz podatkov smo uporabili kartice. Kartice smo zasnovali tako, da omogočajo ogled in urejanje podatkov. 
+```js
+@Composable
+fun UserCard(user: User, isSelected: Boolean, onClick: () -> Unit, onSave: (String) -> Unit) {
+    val nameParts = user.username.split(" ")
+    val firstNameInitial = if (nameParts.isNotEmpty()) nameParts[0] else ""
+    val lastNameInitial = if (nameParts.size > 1) nameParts[1] else ""
+
+    var firstName by remember { mutableStateOf(firstNameInitial) }
+    var lastName by remember { mutableStateOf(lastNameInitial) }
+
+    Card(
+        modifier = Modifier
+            .size(230.dp)
+            .padding(8.dp)
+            .clickable { onClick() },
+        shape = RoundedCornerShape(8.dp),
+        elevation = 4.dp
+    ) {
+        if (isSelected) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                OutlinedTextField(
+                    value = firstName,
+                    onValueChange = { firstName = it },
+                    label = { Text("First Name") },
+                    modifier = Modifier.width(160.dp)
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedTextField(
+                    value = lastName,
+                    onValueChange = { lastName = it },
+                    label = { Text("Last Name") },
+                    modifier = Modifier.width(160.dp)
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Button(onClick = { onSave("$firstName $lastName") }) {
+                    Text("Save")
+                }
+            }
+        } else {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Icon(Icons.Default.Person, contentDescription = null, tint = Color(0xFF00796B))
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(user.username, style = MaterialTheme.typography.h6, color = Color.Black)
+            }
+        }
+    }
+}
+
+```
+
+**Dodajanje in urejanje podatkov**
+
+V uporabniškem vmesniku smo omogočili dodajanje in urejanje podatkov z uporabo obrazcev in gumbov.
+```js
+@Composable
+fun AddUserContent(onAddUser: (User) -> Unit) {
+    var firstName by remember { mutableStateOf("") }
+    var lastName by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+
+    val isFormValid = firstName.isNotEmpty() && lastName.isNotEmpty() && email.isNotEmpty() && password.isNotEmpty()
+
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(text = "Add User", style = MaterialTheme.typography.h5, color = Color.Gray)
+        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedTextField(
+            value = firstName,
+            onValueChange = { firstName = it },
+            label = { Text("First Name") }
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        OutlinedTextField(
+            value = lastName,
+            onValueChange = { lastName = it },
+            label = { Text("Last Name") }
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        OutlinedTextField(
+            value = email,
+            onValueChange = { email = it },
+            label = { Text("Email Address") }
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        OutlinedTextField(
+            value = password,
+            onValueChange = { password = it },
+            label = { Text("Password") },
+            visualTransformation = PasswordVisualTransformation()
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        Button(
+            onClick = {
+                if (isFormValid) {
+                    val newUser = User(
+                        _id = UUID.randomUUID().toString(),
+                        username = "$firstName $lastName",
+                        email = email,
+                        password = password,
+                        path = "",
+                        fridges = emptyList(),
+                        __v = 0
+                    )
+                    onAddUser(newUser)
+                    firstName = ""
+                    lastName = ""
+                    email = ""
+                    password = ""
+                }
+            },
+            enabled = isFormValid,
+            colors = ButtonDefaults.buttonColors(
+                backgroundColor = if (isFormValid) MaterialTheme.colors.primary else Color.Gray,
+                contentColor = Color.White
+            )
+        ) {
+            Text("Add")
+        }
+    }
+}
+
+```
+**Prikazovanje generatorja podatkov**
+
+Prav tako smo vključili generator podatkov, ki omogoča uporabnikom, da generirajo naključne podatke za različne tabele. To smo izvedli z uporabo knjižnice `Faker` in preprostih obrazcev za določanje števila in obsega generiranih podatkov.
+```js
+@Composable
+fun GeneratorContent(
+    generatedData: List<String>,
+    amount: String,
+    rangeStart: String,
+    rangeEnd: String,
+    selectedDataType: String,
+    onAmountChange: (String) -> Unit,
+    onRangeStartChange: (String) -> Unit,
+    onRangeEndChange: (String) -> Unit,
+    onGenerateData: () -> Unit,
+    onSelectedDataTypeChange: (String) -> Unit
+) {
+    var isSaveButtonEnabled by remember { mutableStateOf(false) }
+    val coroutineScope = rememberCoroutineScope()
+
+    val dataTypes = mapOf(
+        "Users" to "Users",
+        "Recipes" to "Recipes",
+        "Stores" to "Stores",
+        "Articles" to "Articles",
+        "Fridges" to "Fridges"
+    )
+
+    Column {
+        Text("Data Generator", style = MaterialTheme.typography.h5)
+        Spacer(modifier = Modifier.height(16.dp))
+        DropdownMenuField(
+            selectedItem = selectedDataType,
+            items = dataTypes,
+            onSelectedItemChange = onSelectedDataTypeChange
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedTextField(
+            value = amount,
+            onValueChange = onAmountChange,
+            label = { Text("Amount") },
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        OutlinedTextField(
+            value = rangeStart,
+            onValueChange = onRangeStartChange,
+            label = { Text("Range Start") },
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        OutlinedTextField(
+            value = rangeEnd,
+            onValueChange = onRangeEndChange,
+            label = { Text("Range End") },
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        Row {
+            Button(onClick = {
+                onGenerateData()
+                isSaveButtonEnabled = true
+            }) {
+                Text("Generate Data")
+            }
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        LazyColumn {
+            items(generatedData) { data ->
+                Text(
+                    text = data,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .border(1.dp, Color.DarkGray.copy(alpha = 0.5f), RoundedCornerShape(8.dp))
+                        .padding(10.dp)
+                )
+            }
+        }
+    }
+}
+
+fun generateData(amount: Int, rangeStart: Int, rangeEnd: Int, dataType: String): List<String> {
+    val faker = Faker()
+    return List(amount) {
+        when (dataType) {
+            "Users" -> "User: ${faker.name.name()}, Age: ${Random.nextInt(rangeStart, rangeEnd)}"
+            "Recipes" -> "Recipe: ${faker.food.dish()}, Time: ${Random.nextInt(rangeStart, rangeEnd)} mins"
+            "Stores" -> "Store: ${faker.company.name()}, Rating: ${Random.nextInt(rangeStart, rangeEnd)}"
+            "Articles" -> "Article: ${faker.food.ingredients()}, Price: ${Random.nextInt(rangeStart, rangeEnd)}"
+            "Fridges" -> "Fridge: ${faker.commerce.productName()}, Capacity: ${Random.nextInt(rangeStart, rangeEnd)} L"
+            else -> "Item: ${faker.commerce.productName()}, Value: ${Random.nextInt(rangeStart, rangeEnd)}"
+        }
+    }
+}
+```
+
 # Integracija
