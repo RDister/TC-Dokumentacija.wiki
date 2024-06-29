@@ -3,7 +3,7 @@
 
 * [Projektne specifikacije](https://github.com/RDister/TC-Dokumentacija/wiki/1.-Projektne-specifikacije)
 
-##🌐 Spletno programiranje
+## 🌐 Spletno programiranje
 * [Dokumentacija izvedenih lastnosti](https://github.com/RDister/TC-Dokumentacija/wiki/4.-%F0%9F%8C%90-Spletno-programiranje-(Dokumentacija-izvedenih-lastnosti))
 
 * [Navodila za namestitev in prijavo](https://github.com/RDister/TC-Dokumentacija/wiki/2.-Navodila-za-namestitev-in-prijavo)
@@ -14,3 +14,17 @@
 * [Dokumentacija izvedenih lastnosti](https://github.com/RDister/TC-Dokumentacija/wiki/5.-%F0%9F%92%BB-Prevajanje-programskih-jezikov-(Dokumentacija-izvedenih-lastnosti))
 
 * [Navodila za namestitev in prijavo](https://github.com/RDister/TC-Dokumentacija/wiki/2.-Navodila-za-namestitev-in-prijavo)
+
+## 💾 Principi programskih jezikov
+* [Dokumentacija izvedenih lastnosti](https://github.com/RDister/TC-Dokumentacija/wiki/6.-%F0%9F%92%BE-Principi-programskih-jezikov-(Dokumentacija-izvedenih-lastnosti))
+
+* [Navodila za namestitev in prijavo](https://github.com/RDister/TC-Dokumentacija/wiki/2.-Navodila-za-namestitev-in-prijavo)
+
+* [Primeri uporabe](https://github.com/RDister/TC-Dokumentacija/wiki/2.-Navodila-za-namestitev-in-prijavo)
+
+## 📂 Sistemska administracija
+* [Dokumentacija izvedenih lastnosti](https://github.com/RDister/TC-Dokumentacija/wiki/7.-%F0%9F%93%82-Sistemska-administracija-(Dokumentacija-izvedenih-lastnosti))
+
+* [Navodila za in prijavo v sistem](https://github.com/RDister/TC-Dokumentacija/wiki/2.-Navodila-za-namestitev-in-prijavo)
+
+* [Primeri uporabe](https://github.com/RDister/TC-Dokumentacija/wiki/2.-Navodila-za-namestitev-in-prijavo)
