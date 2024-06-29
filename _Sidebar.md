@@ -23,6 +23,6 @@
 * [Primeri uporabe](https://github.com/RDister/TC-Dokumentacija/wiki/%F0%9F%92%BE-Principi-programskih-jezikov-%E2%80%90-Primeri-uporabe)
 
 ## 📂 Sistemska administracija
-* [Dokumentacija izvedenih lastnosti](https://github.com/RDister/TC-Dokumentacija/wiki/7.-%F0%9F%93%82-Sistemska-administracija-(Dokumentacija-izvedenih-lastnosti))
+* [Dokumentacija izvedenih lastnosti](https://github.com/RDister/TC-Dokumentacija/wiki/%F0%9F%93%82-Sistemska-administracija-%E2%80%90-Dokumentacija-izvedenih-lastnosti)
 
 * [Navodila za prijavo v sistem](https://github.com/RDister/TC-Dokumentacija/wiki/2.-Navodila-za-namestitev-in-prijavo)
