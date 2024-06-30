@@ -490,3 +490,157 @@ fun generateData(amount: Int, rangeStart: Int, rangeEnd: Int, dataType: String):
 ```
 
 # Integracija
+
+V zadnjem delu projekta smo integrirali funkcionalnosti za upravljanje z bazo podatkov preko spletne storitve. Uporabili smo knjižnico `OkHttp` za komunikacijo z našo `RESTful` spletno storitvijo, kar nam je omogočilo pošiljanje `HTTP` zahtev za pridobivanje, dodajanje in posodabljanje podatkov. Spodaj imamo bomo podrobno opisan postopek implementacije teh funkcij in njihove integracije v uporabniški vmesnik.
+
+**Nastavitev odjemalca `OkHttp`**
+
+Najprej smo ustvarili instanco `OkHttpClient`, ki jo bomo uporabili za vse naše HTTP zahteve. Prav tako smo definirali instanco `Gson` za pretvorbo `JSON` podatkov:
+```js
+val client = OkHttpClient()
+val gson = Gson()
+
+```
+
+**Pridobivanje podatkov iz baze**
+
+Za pridobivanje podatkov iz baze smo ustvarili funkcije, ki pošljejo `GET` zahtevo na našo spletno storitev in pridobijo podatke v `JSON` formatu. Tukaj je primer funkcije za pridobivanje izdelkov:
+```js
+fun fetchArticles(onResult: (List<Article>?) -> Unit) {
+    val request = Request.Builder()
+        .url("http://localhost:3001/articles")
+        .build()
+
+    client.newCall(request).enqueue(object : Callback {
+        override fun onFailure(call: Call, e: IOException) {
+            e.printStackTrace()
+            println("Fetch articles failed: ${e.message}")
+            onResult(null)
+        }
+
+        override fun onResponse(call: Call, response: Response) {
+            if (response.isSuccessful) {
+                response.body?.string()?.let { body ->
+                    try {
+                        val articles: List<Article> = gson.fromJson(body, object : TypeToken<List<Article>>() {}.type)
+                        onResult(articles)
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                        println("Error parsing JSON: ${e.message}")
+                        onResult(null)
+                    }
+                } ?: run {
+                    println("Response body is null")
+                    onResult(null)
+                }
+            } else {
+                println("Response not successful: ${response.message}")
+                onResult(null)
+            }
+        }
+    })
+}
+```
+
+Podobno smo ustvarili funkcije za pridobivanje trgovin, receptov, hladilnikov in uporabnikov.
+
+**Dodajanje podatkov v bazo**
+
+Za dodajanje novih podatkov v bazo smo ustvarili funkcije, ki pošljejo `POST` zahtevo z `JSON` telesom, ki vsebuje podatke novega objekta.
+```js
+fun addArticle(article: Article, onResult: (Boolean) -> Unit) {
+    val requestData = mapOf(
+        "name" to article.name,
+        "price" to article.price,
+        "path" to article.path,
+        "store" to article.store
+    )
+
+    val jsonBody = gson.toJson(requestData)
+    val requestBody = jsonBody.toRequestBody("application/json; charset=utf-8".toMediaTypeOrNull())
+
+    val request = Request.Builder()
+        .url("http://localhost:3001/articles")
+        .post(requestBody)
+        .build()
+
+    client.newCall(request).enqueue(object : Callback {
+        override fun onFailure(call: Call, e: IOException) {
+            e.printStackTrace()
+            onResult(false)
+        }
+
+        override fun onResponse(call: Call, response: Response) {
+            onResult(response.isSuccessful)
+        }
+    })
+}
+```
+
+**Posodabljanje podatkov v bazi**
+
+Za posodabljanje obstoječih podatkov v bazi smo ustvarili funkcije, ki pošljejo PUT zahtevo z JSON telesom, ki vsebuje posodobljene podatke.
+```js
+ fun updateUser(user: User, onResult: (Boolean) -> Unit) {
+    val updateFields = mutableMapOf<String, Any>(
+        "username" to user.username,
+        "email" to user.email
+    )
+
+    val requestBody = gson.toJson(updateFields)
+        .toRequestBody("application/json; charset=utf-8".toMediaTypeOrNull())
+
+    val request = Request.Builder()
+        .url("http://localhost:3001/users/${user._id}")
+        .put(requestBody)
+        .build()
+
+    client.newCall(request).enqueue(object : Callback {
+        override fun onFailure(call: Call, e: IOException) {
+            e.printStackTrace()
+            onResult(false)
+        }
+
+        override fun onResponse(call: Call, response: Response) {
+            onResult(response.isSuccessful)
+        }
+    })
+}
+
+```
+
+**Integracija funkcij z uporabniškim vmesnikom**
+
+Zadnji korak je bila integracija teh funkcij z našim uporabniškim vmesnikom. Pri tem smo uporabili `LaunchedEffect` za pridobivanje podatkov ob zagonu aplikacije in `coroutineScope` za izvajanje asinhronih operacij pri dodajanju in posodabljanju podatkov.
+```js
+LaunchedEffect(Unit) {
+    fetchArticles { fetchedArticles ->
+          if (fetchedArticles != null) {
+              articles.clear()
+              articles.addAll(fetchedArticles)
+          } else {
+              println("Failed to fetch articles")
+          }
+     }
+}
+```
+
+Pri dodajanju novih podatkov v bazi smo uporabili `coroutineScope.launch` za izvajanje funkcije za dodajanje omejeni zgoraj, in za dodajanje izdelkov(`addArticle`) to izgleda tako:
+```js
+"Add Article" -> AddArticleContent(onAddArticle = { article ->
+                    coroutineScope.launch {
+                        addArticle(article) { success ->
+                            if (success) {
+                                fetchArticles { fetchedArticles ->
+                                    if (fetchedArticles != null) {
+                                        articles.clear()
+                                        articles.addAll(fetchedArticles)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                })
+```
+
+Podobno smo integrirali funkcionalnosti za dodajanje in posodabljane vse ostale vrste podatkov v uporabniškem vmesniku.
