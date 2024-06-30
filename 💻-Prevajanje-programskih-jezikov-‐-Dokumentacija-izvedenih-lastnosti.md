@@ -401,7 +401,7 @@ Produkcijska funkcija:
 
 ```
 
-## Implementacija razčlenjevalnika, ki sproti gradi AST
+## Implementacija razčlenjevalnika, ki sproti gradi AST [(TC-161)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-161)
 
 Da bi si lahko program dejansko shranili kot objekt, ki se ga da ovrednotiti smo iz prej vzpostavljenega osnovnega sintaktičnega analizatorja naredili dejanski razčlenjevalnik, ki med sprehodom skozi rekurzivno drevo sproti gradi abstraktno sintaktično drevo. Ta nam omogoča, da program kasneje dejansko pomensko ovrednotimo.
 
@@ -770,7 +770,7 @@ Zgled v staršu:
 Da zgradimo AST in ga shranimo v objekt enostavno ustvarimo Parser objket, ki ga konstruiramo iz Lexer-ja, nad katerim nato pokličemo metodo parseStart.
 
 
-## Implementacija semantične analize
+## Implementacija semantične analize [(TC-172)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-172)
 
 Zato, da naš program dejansko dobi pomen oz. da lahko programsko besedilo neke vhodne datoteke pretvorimo v geoJson, smo morali implementirati semantično analizo. Z njeno implementacijo smo dosegli, da naš programski jezik ni le formalno pravilen, ampak tudi funkcionalno uporaben za pretvorbo podatkov v geoJson, kar je bil naš končni cilj.
 
@@ -1023,7 +1023,7 @@ Tip spremenljivke hranimo v lastnosti type, vrednost pa kot seznam stringov (v p
 
 # Izpopolnjevanje jezika
 
-## Dodajanje boolovih izrazov
+## Dodajanje boolovih izrazov [(TC-200)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-200)
 
 Da bi jeziku še dodatno povečali ekspresivno moč smo se odločili, da podpremo še boolove izraze. Prav tako, bi to omogočilo, da bi lahko potencialno dodali tudi pogojne stavke ali vejitve v prihodnosti.
 
