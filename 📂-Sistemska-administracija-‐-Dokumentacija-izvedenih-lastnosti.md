@@ -214,15 +214,128 @@ Po vzpostavitvi računa smo ustvarili nov repozitorij, ki smo ga kasneje uporabi
 slik.
 
 **Vzpostavitev gostovanja docker slik na Azure virtualni napravi**
+
 ![image](https://github.com/RDister/TC-Dokumentacija/assets/147536890/a3c217a6-24a5-4b27-8579-8ae4d04d1854)
 
 Sledila je uporaba ukaza “docker login” na lokalni napravi, s katerim smo se prijavili v Docker
 Hub registry in nato z ukazom "docker build“ zgradili sliko za naš projekt.
+![image](https://github.com/RDister/TC-Dokumentacija/assets/147536890/5a032f44-f64a-4477-8bdf-4bf5862ac376)
 
+![image](https://github.com/RDister/TC-Dokumentacija/assets/147536890/8516dea1-4fdb-471a-a9ec-35b8349a3314)
 
 Proces smo izvedli dvakrat (enkrat za čelno in enkrat za zaledno stran aplikacije), zaradi posledičnih manjših zmogljivostnih stroškov storitve.
 
-## Omogočanje uporabe webhook-a
+Nato smo nastala container-ja z slikami z ukazom “docker push” naložili na dockerhub repozitorij.
+![image](https://github.com/RDister/TC-Dokumentacija/assets/147536890/3e575ffb-8b16-4566-a54f-0bbfee6c5935)
+
+![image](https://github.com/RDister/TC-Dokumentacija/assets/147536890/05b27095-c536-4d73-8fc9-0dd725232edd)
 
 ## Ustvarjanje GitHub Actions Workflow-a
+V razdelku "Actions“ v našem GitHub repozitoriju smo ustvarili novi "workflow", s čimer se je avtomatsko kreirala mapa `.github/workflows`, kjer smo ustvarili konfiguracijsko `.yaml` datoteko, v kateri smo definirali nastavitve "workflow-a". 
 
+Pripravili smo "workflow" za gradnjo in potiskanje Docker slik na Docker Hub. Ta "workflow" se izvaja na najnovejši različici Ubuntuja in vključuje več korakov. Najprej preverimo kodo s pomočjo `actions/checkout@v4`. Nato nastavimo Docker Buildx z uporabo `docker/setup-buildxaction@v3`, kar nam omogoča uporabo naprednih funkcionalnosti Docker Buildx. Po tem se prijavimo v Docker Hub z uporabo `docker/login-action@v3`, pri čemer uporabimo uporabniško ime in geslo, ki sta shranjena kot skrivnosti `DOCKER_USERNAME` in `DOCKER_PASSWORD`. Sledi gradnja in potiskanje Docker slik. Zgradimo Docker sliko za zaledni in čelni del aplikacije ter ju potisnemo (pushamo) na Docker Hub z naslednjimi ukazi:
+```sh
+docker build -t ${{secrets.DOCKER_USERNAME }}/turing-complete:frontend ./frontend
+```
+```sh
+docker build -t ${{secrets.DOCKER_USERNAME }}/turing-complete:backend ./backend
+```
+```sh
+docker push ${{secrets.DOCKER_USERNAME }}/turing-complete:frontend
+```
+```sh
+docker push ${{secrets.DOCKER_USERNAME }}/turing-complete:backend
+```
+Ko so slike uspešno potisnjene, sprožimo "webhook" s pomočjo `distributhor/workflow-webhook@v3`. "Webhook" se sproži le, če je prejšnji korak uspešen. URL "webhook-a" je shranjen kot skrivnost `WEBHOOK_URL`, metoda je `POST`, podatki, ki jih pošljemo, pa so:
+```sh
+{ "text": "New Docker images have been built and pushed to Docker Hub" }
+```
+Na ta način zagotavljamo, da se naše Docker slike avtomatsko gradijo in potiskajo na Docker Hub.
+
+Tukaj je celotna `docker-image.yml` datoteka
+
+```yml
+name: Docker Image CI
+
+on:
+  push:
+    branches: 
+      - main
+      - develop
+  pull_request:
+
+jobs:
+  build-image:
+    name: Build and Push Docker Image
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+    - name: Login to Docker Hub
+      uses: docker/login-action@v3
+      with:
+        username: ${{ secrets.DOCKER_USERNAME }}
+        password: ${{ secrets.DOCKER_PASSWORD }}
+
+    - name: Build and push Docker images
+      id: docker
+      run: |
+        docker build -t ${{ secrets.DOCKER_USERNAME }}/turing-complete:frontend ./frontend
+        docker build -t ${{ secrets.DOCKER_USERNAME }}/turing-complete:backend ./backend
+        docker push ${{ secrets.DOCKER_USERNAME }}/turing-complete:frontend
+        docker push ${{ secrets.DOCKER_USERNAME }}/turing-complete:backend
+    
+    - name: Trigger webhook
+      if: success()
+      uses: distributhor/workflow-webhook@v3
+      with:
+        webhook_url: ${{ secrets.WEBHOOK_URL }}
+        method: POST
+        data: '{"text":"New Docker images have been built and pushed to Docker Hub"}'
+```
+
+## Omogočanje uporabe webhook-a
+Ustvarili smo nov direktorij `/opt/webhook`, kjer smo shranili skripte `webhook_listener.sh` in `webhook_server.py`. Te skripti sta namenjeni za postavitev "webhook listenerja", ki bo sprejemal dogodke iz GitHub Actions "workflowa" in sprožal ustrezne akcije.
+
+Skripto `webhook_listener.sh`, ki prenese najnovejše slike iz našega Docker Hub repozitorija, zaustavi delujoče vsebnike in jih nato ponovno sestavi in zažene v najnovejši različici, smo implementirali sledeče: 
+```sh
+#!/bin/bash
+
+sudo /usr/sbin/aa-remove-unknown
+
+# Pull the latest images from Docker Hub
+docker pull mikitsa/turing-complete:frontend
+docker pull mikitsa/turing-complete:backend
+
+# Stop and remove the current containers
+docker stop frontend backend
+docker rm frontend backend
+docker rmi -f $(docker images -aq)
+
+# Run the containers with the new images
+docker run -d --name frontend -p 3000:3000 mikitsa/turing-complete:frontend
+docker run -d --name backend -p 3001:3001 mikitsa/turing-complete:backend
+```
+Naložili smo tudi `python3` in `flask`, za namen implementacije "webhook-a". Z njima smo nato zapisali skripto, ki se zažene ob vsakem "webhook" sporočilu
+```py
+from flask import Flask, request
+import os
+
+app = Flask(__name__)
+
+@app.route('/webhook', methods=['POST'])
+def webhook():
+    if request.method == 'POST':
+        os.system('/opt/webhook/webhook_listener.sh')
+        return 'Webhook received and processed', 200
+    else:
+        return 'Invalid method', 400
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=8080)
+```
