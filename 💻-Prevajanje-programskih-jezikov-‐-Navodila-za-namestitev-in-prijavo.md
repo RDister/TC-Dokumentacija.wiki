@@ -8,4 +8,4 @@ Lahko uporabite tudi ta ukaz:
 git clone https://github.com/RDister/TC-Prevajanje-Programskih-Jezikov.git
 ```
 2. Pomaknemo se v direktorij `src`
-3. Nato za zagon projekta zaženemo datoteko Main.kt
+3. Nato za zagon projekta zaženemo datoteko `Main.kt`
