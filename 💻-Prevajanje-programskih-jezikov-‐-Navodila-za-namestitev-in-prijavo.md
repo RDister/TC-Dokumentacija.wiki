@@ -136,12 +136,19 @@ Podprti so naslednji primerjalni izrazi:
 **Prioriteta operatorjev (zgoraj najvišja)**
 
 !,+(prefix),-(prefix)
+
 ^
+
 *,/,//
+
 +,-
+
 <,<=,>,>=
+
 ==,!=
+
 &&
+
 ||
 
 
