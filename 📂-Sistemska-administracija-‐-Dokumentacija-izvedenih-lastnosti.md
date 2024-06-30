@@ -200,9 +200,27 @@ Aplikacija (sprva testna) je bila tedaj uspešno vzpostavljena:
 Veliko težav smo imeli pri izgradnji imageov za čelni del, saj je slika bila velika 600Mb, in Azure strežnik, kjer smo gostili aplikacijo ni zmogel zgraditi in zagnati tako velike slike, saj ima samo 1Gb pomnilnika. Težavo smo rešili tako, da smo v dockerfile dodali ukaz `RUN npm run build`, ki pri izgradnji uporabi le potrebne dependency-je in se je tako slika zmanjšala na 25Mb, Azure pa več ni imel težav pri nadaljnjih izgradnjah.
 
 # 2. Projektna naloga-Azure (SA)
-
+V drugi nalogi smo vzpostavili CI/CD delovni tok z uporabo Docker Hub in GitHub Actions. Ob
+vsakem push-u na GitHub smo zgradili novo Docker sliko, jo naložili na Docker Hub in s pomočjo
+"webhook" skripte avtomatizirali posodobitev aplikacije na Azure strežniku. Identificirali smo varnostne
+luknje in predlagali izboljšave za varnejše delovanje sistema.
 
 ## Vzpostavitev Docker Hub container registry-ja
+Na spletni strani Dockerja, si je vodja skupine ustvaril račun za dostop do storitve “Docker Hub
+registry” ki omogoča nalaganje, shranjevanje in deljenje Docker slik
+![image](https://github.com/RDister/TC-Dokumentacija/assets/147536890/59d7aeb6-7d16-433c-bf30-bfba6d1a4b4e)
+
+Po vzpostavitvi računa smo ustvarili nov repozitorij, ki smo ga kasneje uporabili za hranjenje naših
+slik.
+
+**Vzpostavitev gostovanja docker slik na Azure virtualni napravi**
+![image](https://github.com/RDister/TC-Dokumentacija/assets/147536890/a3c217a6-24a5-4b27-8579-8ae4d04d1854)
+
+Sledila je uporaba ukaza “docker login” na lokalni napravi, s katerim smo se prijavili v Docker
+Hub registry in nato z ukazom "docker build“ zgradili sliko za naš projekt.
+
+
+Proces smo izvedli dvakrat (enkrat za čelno in enkrat za zaledno stran aplikacije), zaradi posledičnih manjših zmogljivostnih stroškov storitve.
 
 ## Omogočanje uporabe webhook-a
 
