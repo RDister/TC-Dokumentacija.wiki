@@ -1,4 +1,4 @@
-# Podatki
+# Podatki [(TC-29)] (https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-29)
 
 ## Uvod v strganje podatkov(scraping) in Implementacija v Kotlinu
 
