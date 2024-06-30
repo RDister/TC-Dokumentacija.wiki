@@ -205,7 +205,7 @@ vsakem push-u na GitHub smo zgradili novo Docker sliko, jo naložili na Docker H
 "webhook" skripte avtomatizirali posodobitev aplikacije na Azure strežniku. Identificirali smo varnostne
 luknje in predlagali izboljšave za varnejše delovanje sistema.
 
-## Vzpostavitev Docker Hub container registry-ja
+## Vzpostavitev Docker Hub container registry-ja [(TC-84)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-84)
 Na spletni strani Dockerja, si je vodja skupine ustvaril račun za dostop do storitve “Docker Hub
 registry” ki omogoča nalaganje, shranjevanje in deljenje Docker slik
 ![image](https://github.com/RDister/TC-Dokumentacija/assets/147536890/59d7aeb6-7d16-433c-bf30-bfba6d1a4b4e)
@@ -230,7 +230,7 @@ Nato smo nastala container-ja z slikami z ukazom “docker push” naložili na 
 
 ![image](https://github.com/RDister/TC-Dokumentacija/assets/147536890/05b27095-c536-4d73-8fc9-0dd725232edd)
 
-## Ustvarjanje GitHub Actions Workflow-a
+## Ustvarjanje GitHub Actions Workflow-a [(TC-85)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-85)
 V razdelku "Actions“ v našem GitHub repozitoriju smo ustvarili novi "workflow", s čimer se je avtomatsko kreirala mapa `.github/workflows`, kjer smo ustvarili konfiguracijsko `.yaml` datoteko, v kateri smo definirali nastavitve "workflow-a". 
 
 Pripravili smo "workflow" za gradnjo in potiskanje Docker slik na Docker Hub. Ta "workflow" se izvaja na najnovejši različici Ubuntuja in vključuje več korakov. Najprej preverimo kodo s pomočjo `actions/checkout@v4`. Nato nastavimo Docker Buildx z uporabo `docker/setup-buildxaction@v3`, kar nam omogoča uporabo naprednih funkcionalnosti Docker Buildx. Po tem se prijavimo v Docker Hub z uporabo `docker/login-action@v3`, pri čemer uporabimo uporabniško ime in geslo, ki sta shranjena kot skrivnosti `DOCKER_USERNAME` in `DOCKER_PASSWORD`. Sledi gradnja in potiskanje Docker slik. Zgradimo Docker sliko za zaledni in čelni del aplikacije ter ju potisnemo (pushamo) na Docker Hub z naslednjimi ukazi:
@@ -299,7 +299,7 @@ jobs:
         data: '{"text":"New Docker images have been built and pushed to Docker Hub"}'
 ```
 
-## Omogočanje uporabe webhook-a
+## Omogočanje uporabe webhook-a [(TC-86)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-86)
 Ustvarili smo nov direktorij `/opt/webhook`, kjer smo shranili skripte `webhook_listener.sh` in `webhook_server.py`. Te skripti sta namenjeni za postavitev "webhook listenerja", ki bo sprejemal dogodke iz GitHub Actions "workflowa" in sprožal ustrezne akcije.
 
 Skripto `webhook_listener.sh`, ki prenese najnovejše slike iz našega Docker Hub repozitorija, zaustavi delujoče vsebnike in jih nato ponovno sestavi in zažene v najnovejši različici, smo implementirali sledeče: 
