@@ -126,6 +126,7 @@ Parametrov je lahko poljubno veliko, ali pa jih sploh ni
 Podprte so osnovne matematične operacije: +,-,/,//,*,^
 
 **Logični izrazi**
+
 Podprte so osnovne logične operacije: ||, &&, !
 
 **Primerjalni izrazi**
