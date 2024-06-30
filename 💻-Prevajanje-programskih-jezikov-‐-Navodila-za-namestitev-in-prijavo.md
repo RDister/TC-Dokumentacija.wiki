@@ -130,7 +130,7 @@ Podprte so osnovne logične operacije: ||, &&, !
 **Primerjalni izrazi**
 Podprti so naslednji primerjalni izrazi:
  - ==, != (delujeta nad vsemi tipi)
- - >=,>,<,<= (delujejo zgolj nad realnimi števili)
+ - >=, >, <, <= (delujejo zgolj nad realnimi števili)
 
 
 **Prioriteta operatorjev (zgoraj najvišja)**
