@@ -1,6 +1,6 @@
 # 1. Projektna naloga-Azure (SA)
 
-## Vzpostavitev Azure računa
+## Vzpostavitev Azure računa [(TC-12)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-12)
 
 Da bi lahko dostopali do storitev, ki jih ponuja Azure, smo si na platformi ustvarili račun. Azure je obsežna zbirka oblačnih storitev, ki jih ponuja Microsoft, in omogoča podjetjem in posameznikom, da gostijo svoje strežnike, shranjujejo podatke, razvijajo aplikacije, izvajajo analize in še veliko več.
 
@@ -8,7 +8,7 @@ Vodja ekipe je šel na [njihovo spletno stran](https://azure.microsoft.com/en-us
 
 ![image](https://github.com/RDister/TC-Dokumentacija/assets/147940911/625cba2d-8a24-4bd0-bae8-622da2273163)
 
-## Ustvarjanje Linux virtualne naprave
+## Ustvarjanje Linux virtualne naprave [(TC-18)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-18)
 
 Da bi zagotovili učinkovito okolje za delovanje naše aplikacije smo na Azure ustvarili Linux virtualno napravo. Izbira Linuxa ponuja številne prednosti, kot so stabilnost, zanesljivost in boljša varnost. Poleg tega je Linux odprtokoden, kar nam omogoča dostop do široke skupnosti razvijalcev in podpore. Linux virtualni stroji so tudi stroškovno učinkoviti in omogočajo enostavno integracijo z drugimi odprtokodnimi orodji ter tehnologijami. Poleg tega omogočajo natančno konfiguracijo sistema glede na specifične zahteve naše aplikacije.
 
@@ -49,7 +49,7 @@ Nato smo ustvarili skupen direktorij (prav tako imenovan `TuringComplete`) za hr
 ![image](https://github.com/RDister/TC-Dokumentacija/assets/147940911/2946a6a8-a99f-460c-85c0-55373ae07c15)
 
 
-## Vzpostavitev Docker-ja (lokalno)
+## Vzpostavitev Docker-ja (lokalno) 
 
 Docker je za našo aplikacijo ključnega pomena saj zagotavlja konsistentno pakiranje aplikacij v kontejnerje skupaj z vsemi potrebnimi odvisnostmi, kar zagotavlja, da aplikacije enako delujejo v različnih okoljih. Kontejnerji izolirajo aplikacije med seboj in od gostiteljskega sistema, kar zmanjšuje možnosti konfliktov in poenostavlja upravljanje. Docker kontejnerji so zelo prenosljivi, kar omogoča enostavno implementacijo aplikacij v različnih okoljih, ne glede na operacijski sistem ali infrastrukturo. Docker tudi omogoča hitro skaliranje aplikacij in učinkovito rabo virov, kar je ključno za agilno in učinkovito razvojno okolje.
 
@@ -163,7 +163,7 @@ S programom `Docker desktop`, smo lahko lokalno izgradili kontejnerje in stestir
 
 ![image](https://github.com/RDister/TC-Dokumentacija/assets/147940911/6b73fcc2-536a-4960-8d02-d297c6ca9e74)
 
-## Namestitev spletne aplikacije v okolju Docker
+## Namestitev spletne aplikacije v okolju Docker [(TC-13)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-13)
 
 Da bi naša spletna aplikacija bila dejansko javno dostopna preko Azure strežnika smo v naslednjem koraku datoteke spletne aplikacije premaknili na strežnik od koder smo jih zagnali v Docker-ju in naredili dostopne.
 
