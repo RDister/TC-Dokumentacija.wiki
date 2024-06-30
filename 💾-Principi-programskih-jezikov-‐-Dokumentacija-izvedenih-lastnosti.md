@@ -176,7 +176,7 @@ suspend fun scrapeIngredientsTus(): List<String> = withContext(Dispatchers.IO) {
 
 ```
 
-Pri ustvarjanju funkcij za strganje podatkov smo poskrbeli, da so naši algoritmi robustni in da se prilagajajo strukturi HTML dokumentov. Pomembno je bilo tudi obvladovanje časovne omejitve in drugih možnih napak, ki se lahko pojavijo med postopkom pridobivanja podatkov. Z uporabo asinhronih operacij smo zagotovili, da naša aplikacija ostane odzivna, medtem ko čakamo na podatke s spletnih strani.
+Pri ustvarjanju funkcij za strganje podatkov smo poskrbeli, da so naši algoritmi robustni in da se prilagajajo strukturi HTML dokumentov. Pomembno je bilo tudi obvladovanje časovne omejitve in drugih možnih napak, ki se lahko pojavijo med postopkom pridobivanja podatkov.
 
 
 # Vmesnik
