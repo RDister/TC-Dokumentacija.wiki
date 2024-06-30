@@ -4,7 +4,7 @@
 
 BNF notacija nam omogoča, da formalno definiramo strukturo jezika. Uporaba BNF zagotavlja, da so vsi elementi jezika natančno definirani, kar olajša analizo, razvoj in vzdrževanje jezika.
 
-BNF smo implementirali čez daljši postopek "trial & error", kjer smo se sklicevali na zahteve našega projekta, ter na naše želje in cilje. Za pisanje smo uporabljali papir in navadno beleženico. Da je bila gramatika `LL(1)`, smo potrebovali več revizij našega BNF, pri čimer smo si pomagali s spletnimi orodji za računanje FIRST, FOLLOW in PREDICT množic za dano gramatiko v BNF obliki. Primarna stran s katero smo si pomagali je dostopna na: `http://hackingoff.com/compilers/predict-first-follow-set` [27.6.2024]. BNF smo nato uporabili kot osnovo za implementacijo leksikalne, sintaktične in semantične analize. Tekom razvoja je bil BNF večkrat posodobljen v skladu z dodanimi ali spremenjenimi konstrukti.
+BNF smo implementirali čez daljši postopek "trial & error", kjer smo se sklicevali na zahteve našega projekta, ter na naše želje in cilje. Za pisanje smo uporabljali papir in navadno beleženico. Da je bila gramatika `LL(1)`, smo potrebovali več revizij našega BNF, pri čemer smo si pomagali s spletnimi orodji za računanje FIRST, FOLLOW in PREDICT množic za dano gramatiko v BNF obliki. Primarna stran s katero smo si pomagali je dostopna na: `http://hackingoff.com/compilers/predict-first-follow-set` [27.6.2024]. BNF smo nato uporabili kot osnovo za implementacijo leksikalne, sintaktične in semantične analize. Tekom razvoja je bil BNF večkrat posodobljen v skladu z dodanimi ali spremenjenimi konstrukti.
 
 Končna verzija BNF:
 ```js
@@ -281,7 +281,7 @@ Asociacija končnih stanj
 ```
 Nastavimo privzeto končno stanje za spremenljivke: 170
 
-Nastavimo še da se vsa ustrezna vmesna stanja (`extraVariableStates`) končajo kot spremenljivka.
+Nastavimo še, da se vsa ustrezna vmesna stanja (`extraVariableStates`) končajo kot spremenljivka.
 
 Implementacija `extraVariableStates`:
 
@@ -306,7 +306,7 @@ Posledično moramo zaradi te implementacije, spremeniti množico finalStates:
 ```
 
 
-## Implementacija sintaktičnega analizatorja
+## Implementacija sintaktičnega analizatorja [(TC-155)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-155)
 
 Da bi bila implementacija grajenja AST, čim lažja smo se odločili, da sprva implementiramo čisto osnovni navzdolnji rekurzivni razpoznavalnik, ki zgolj pove ali je stavek sintaktično pravilen ali ne. Prednost je tudi, da je takšen razpoznavalnik veliko lažje razhroščevati zaradi manjše kompleksnosti.
 
@@ -350,7 +350,7 @@ Metoda je vhodno in izhodno mesto razpoznave. Ob klicu pokliče definirano zače
 
 - `recognizeTerminal`
 
-Kot argument prejme nek terminal, ter ga primerja z trenutnim znakom v toku. Če se ujemata vrne true in se pomakne v toku naprej za en znak, sicer vrne false.
+Kot argument prejme nek terminal, ter ga primerja s trenutnim znakom v toku. Če se ujemata vrne true in se pomakne v toku naprej za en znak, sicer vrne false.
 
 Metodama nato sledijo produkcijske funkcije našega jezika.
 
