@@ -2,9 +2,9 @@
 
 ## Pisanje BNF [(TC-99)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-99)
 
-BNF notacija nam omogoča, da formalno definiramo strukturo jezika. Uporaba BNF zagotavlja, da so vsi elementi jezika natančno definirani, kar olajša analizo, razvoj in vzdrževanje jezika.
+Notacija BNF nam omogoča, da formalno definiramo strukturo jezika. Uporaba BNF zagotavlja, da so vsi elementi jezika natančno definirani, kar olajša analizo, razvoj in vzdrževanje jezika.
 
-BNF smo implementirali čez daljši postopek "trial & error", kjer smo se sklicevali na zahteve našega projekta, ter na naše želje in cilje. Za pisanje smo uporabljali papir in navadno beleženico. Da je bila gramatika `LL(1)`, smo potrebovali več revizij našega BNF, pri čemer smo si pomagali s spletnimi orodji za računanje FIRST, FOLLOW in PREDICT množic za dano gramatiko v BNF obliki. Primarna stran s katero smo si pomagali je dostopna na: `http://hackingoff.com/compilers/predict-first-follow-set` [27.6.2024]. BNF smo nato uporabili kot osnovo za implementacijo leksikalne, sintaktične in semantične analize. Tekom razvoja je bil BNF večkrat posodobljen v skladu z dodanimi ali spremenjenimi konstrukti.
+BNF smo implementirali čez daljši postopek "trial & error", kjer smo se sklicevali na zahteve našega projekta, ter na naše želje in cilje. Za pisanje smo uporabljali papir in navadno beleženico. Da je bila gramatika `LL(1)`, smo potrebovali več revizij našega BNF, pri čemer smo si pomagali s spletnimi orodji za računanje FIRST, FOLLOW in PREDICT množic za dano gramatiko v BNF obliki. Primarna stran, s katero smo si pomagali je dostopna na: `http://hackingoff.com/compilers/predict-first-follow-set` [27.6.2024]. BNF smo nato uporabili kot osnovo za implementacijo leksikalne, sintaktične in semantične analize. Tekom razvoja je bil BNF večkrat posodobljen v skladu z dodanimi ali spremenjenimi konstrukti.
 
 Končna verzija BNF:
 ```js
@@ -62,7 +62,7 @@ LISTITEM' -> comma EXP LISTITEM' | EPSILON
 
 ## Vzpostavitev ogrodja leksikalnega analizatorja [(TC-151)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-151)
 
-Leksikalni analizator nam omogoča, da tok znakov razčlenimo na ustrezne terminalne simbole. Da je implementacija čim bolj modularna in preprosta za razširitev smo njegove komponente razdelili po več datotekah.
+Leksikalni analizator nam omogoča, da tok znakov razčlenimo na ustrezne terminalne simbole. Da je implementacija čim bolj modularna in preprosta za razširitev, smo njegove komponente razdelili po več datotekah.
 
 Osnova za leksikalni analizator je dostopna na: `https://gist.github.com/brokenpylons/71fdd4f07aed8e3f212250946a00d3bf` [27.6.2024]. Od tam smo kodo razdelili na 5 delov, ki jih najdemo v paketu `LexAnalysis`:
 - DFA.kt
@@ -106,7 +106,7 @@ Tukaj definiramo vsa končna stanja našega avtomata v obliki set-a. Zgled:
 ```
 - `init blok`
 
-Tukaj lahko z funkcijo `setTransition` definiramo prehode med stanji glede na prebran znak, ter z funkcijo `setSymbol` asociiramo neko končno stanje z ustreznim simbolom. Zgled:
+Tukaj lahko s funkcijo `setTransition` definiramo prehode med stanji glede na prebran znak, ter s funkcijo `setSymbol` asociiramo neko končno stanje z ustreznim simbolom. Zgled:
 ```js
     setTransition(1, 'e', 189)
 
@@ -137,10 +137,10 @@ data class Token(val symbol: Symbol, val lexeme: String, val startRow: Int, val 
 
 Za namen razčlenitve, znakov iz vhodne datoteke na ustrezne terminalne simbole v skladu z definirano gramatiko, ter kasnejšo uporabo pri sintaktični analizi smo implementirali leksikalni analizator.
 
-Najprej smo v `Symbol.kt` definirali vse potrebne terminalne simbole, nato pa smo v ForForeachFFFAutomaton.kt definirali tranzicije, končna stanja in njihove pripadajoče simbole za naš avtomat. Postopka smo se lotili po en terminalni simbol naenkrat, tako da smo mu najprej definirali vmesna in končna stanja z funkcijo `setTransition`, nato asociirali njegovo končno stanje z ustreznim simbolom, ter nato ažurirali množici `states` in `finalStates`.
+Najprej smo v `Symbol.kt` definirali vse potrebne terminalne simbole, nato pa smo v ForForeachFFFAutomaton.kt definirali tranzicije, končna stanja in njihove pripadajoče simbole za naš avtomat. Postopka smo se lotili po en terminalni simbol naenkrat, tako da smo mu najprej definirali vmesna in končna stanja s funkcijo `setTransition`, nato asociirali njegovo končno stanje z ustreznim simbolom, ter nato ažurirali množici `states` in `finalStates`.
 Primer za terminal `procedure`:
 
-- definiranje vmesnih in končnega stanja z tranzicijami
+- definiranje vmesnih in končnega stanja s tranzicijami
 
 ```js
         //PROCEDURE(procedure)
@@ -168,7 +168,7 @@ Primer za terminal `procedure`:
  -> v množico finalStates dodamo stanje 18
 
 
-V primeru, da si terminalni simboli delijo začetne znake moramo poskrbeti, da za skupni del uporabimo skupna stanja in jih nato razvejimo. V kodi je z komentarji izpostavljena vsaka taka situacija. Npr:
+V primeru, da si terminalni simboli delijo začetne znake, moramo poskrbeti, da za skupni del uporabimo skupna stanja in jih nato razvejimo. V kodi je s komentarji izpostavljena vsaka taka situacija. Npr.:
 
 ```js
         //PARK(Park)
@@ -178,7 +178,7 @@ V primeru, da si terminalni simboli delijo začetne znake moramo poskrbeti, da z
 ```
 Terminal za Park se začne z "Pa", isto pa velja za terminal Path, ki je definiran nekje prej v kodi. To rešimo, tako da Park razcepimo iz že definiranih vmesnih stanj od Path in nato uporabimo prvo oz. poljubno še neuporabljeno stanje za nadaljevanje verige stanj.
 
-**Delo z terminalom za variable**
+**Delo s terminalom za variable**
 
 Za variable potrebujemo drugačen pristop, saj ga lahko dobimo iz večine preostalih stanj.
 Implementacija tranzicij:
@@ -209,7 +209,7 @@ Implementacija tranzicij:
 
 `alphaNum` je `alpha` z dodatkom števk 
 
-`canGoToVariable` se nanaša na vmesna stanja ki lahko z nekim branjem grejo v variable (prvi znak je stanje in drugi znak je alfanumerični znak, ki ga ne smemo prebrati da gre v variable stanje)
+`canGoToVariable` se nanaša na vmesna stanja, ki lahko z nekim branjem grejo v variable (prvi znak je stanje in drugi znak je alfanumerični znak, ki ga ne smemo prebrati, da gre v variable stanje)
 
 ```kt
     private val canGoToVariable = listOf(
@@ -260,7 +260,7 @@ seznam znakov, ki jih ne smemo prebrati, da gremo v variable stanje
 
 ```
 
-Poleg tega moramo še iz vsakega ustreznega končnega stanja, omogočiti, da lahko preide v variable (stanje 170). Npr: Procedure123 je validno ime za spremenljivko
+Poleg tega moramo še iz vsakega ustreznega končnega stanja, omogočiti, da lahko preide v variable (stanje 170). Npr.: Procedure123 je validno ime za spremenljivko
 
 ```kt
         for(char in alphaNum){
