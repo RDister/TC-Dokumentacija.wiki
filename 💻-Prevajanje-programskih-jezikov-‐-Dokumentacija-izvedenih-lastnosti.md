@@ -1,6 +1,6 @@
 # Analiza in načrtovanje jezika
 
-## Pisanje BNF
+## Pisanje BNF [(TC-99)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-99)
 
 BNF notacija nam omogoča, da formalno definiramo strukturo jezika. Uporaba BNF zagotavlja, da so vsi elementi jezika natančno definirani, kar olajša analizo, razvoj in vzdrževanje jezika.
 
@@ -60,7 +60,7 @@ LISTITEM' -> comma EXP LISTITEM' | EPSILON
 
 # Implementacija jezika
 
-## Vzpostavitev ogrodja leksikalnega analizatorja
+## Vzpostavitev ogrodja leksikalnega analizatorja [(TC-151)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-151)
 
 Leksikalni analizator nam omogoča, da tok znakov razčlenimo na ustrezne terminalne simbole. Da je implementacija čim bolj modularna in preprosta za razširitev smo njegove komponente razdelili po več datotekah.
 
@@ -133,7 +133,7 @@ data class Token(val symbol: Symbol, val lexeme: String, val startRow: Int, val 
 
 ```
 
-## Implementacija leksikalnega analizatorja
+## Implementacija leksikalnega analizatorja [(TC-154)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-154)
 
 Za namen razčlenitve, znakov iz vhodne datoteke na ustrezne terminalne simbole v skladu z definirano gramatiko, ter kasnejšo uporabo pri sintaktični analizi smo implementirali leksikalni analizator.
 
