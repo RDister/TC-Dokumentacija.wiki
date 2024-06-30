@@ -1206,7 +1206,7 @@ Nato smo dodanimo razredom še dodali evaluacijsko metodo. Implementirati smo jo
 
 Kratek opis njihovih evalvacij najdete pod poglavjem `Implementacija semantične analize` pod točko *Exp razredi*
 
-## Dodajanje if stavka
+## Dodajanje if stavka [(TC-211)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-211)
 
 If stavek smo dodali, da bi še dodatno povečali ekspresivno moč našega jezika, saj se z njegovo vključitvijo le ta drastično poveča. Številni algoritmi in izrazi namreč slonijo ravno na njem, in z dodatkom nenadoma postanejo mogoči.
 
