@@ -196,9 +196,9 @@ fun main() = application {
 }
 ```
 
-**Implementacija stranskega menija(sidebar) z ikonami**
+**Implementacija stranskega menija (sidebar) z ikonami**
 
-Ena prvih stvari, ki smo jih implementirali, je bil stranski meni(sidebar) z ikonami za vsak zavihek. To uporabnikom omogoča premikanje med različnimi vrstami podatkov. 
+Ena prvih stvari, ki smo jih implementirali, je bil stranski meni (sidebar) z ikonami za vsak zavihek. To uporabnikom omogoča premikanje med različnimi vrstami podatkov. 
 ```js
  Column {
                 IconButtonWithText(
@@ -222,7 +222,7 @@ Ena prvih stvari, ki smo jih implementirali, je bil stranski meni(sidebar) z iko
 }
 ```
 
-**Definiranje Vsebinskih Zavihkov**
+**Definiranje vsebinskih zavihkov**
 
 Vsak zavihek smo zasnovali tako, da prikazuje različne podatke, kot so uporabniki, trgovine, recepti itd. Spodaj je primer, kako smo definirali vsebino za zavihek `Users`:
 ```js
