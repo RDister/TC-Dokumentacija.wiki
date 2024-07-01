@@ -1,12 +1,12 @@
-# Podatki [(TC-29)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-29)
+# Podatki
 
-## Uvod v strganje podatkov(scraping) in Implementacija v Kotlinu
+## Uvod v strganje podatkov(scraping) in Implementacija v Kotlinu [(TC-29)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-29)
 
 Strganje podatkov, oziroma "scraping", je postopek pridobivanja informacij s spletnih strani. V kontekstu razvoja programske opreme je strganje podatkov uporabno orodje za avtomatizacijo zbiranja podatkov, ki jih potrebujemo za nadaljnjo obdelavo ali analizo. V našem projektu smo uporabili "scraping" za pridobivanje podatkov iz dveh različnih spletnih mest, Mercator in Tuš, ki sta glavna trgovska centra v Sloveniji.
 
 V Kotlinu smo za implementacijo strganje podatkov uporabili knjižnico `it.skrape`, ki omogoča enostavno in učinkovito pridobivanje podatkov iz HTML vsebine spletnih strani. Ta knjižnica ponuja različne metode za poizvedovanje po HTML elementih in ekstrakcijo podatkov.
 
-## Proces ustvarjanja funkcij za strganje Podatkov
+## Proces ustvarjanja funkcij za strganje Podatkov [(TC-35)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-35)
 
 
 **Izbira spletnih strani**
@@ -179,9 +179,9 @@ suspend fun scrapeIngredientsTus(): List<String> = withContext(Dispatchers.IO) {
 Pri ustvarjanju funkcij za strganje podatkov smo poskrbeli, da so naši algoritmi robustni in da se prilagajajo strukturi HTML dokumentov. Pomembno je bilo tudi obvladovanje časovne omejitve in drugih možnih napak, ki se lahko pojavijo med postopkom pridobivanja podatkov.
 
 
-# Vmesnik [(TC-77)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-77)
+# Vmesnik
 
-## Implementacijo uporabniškega vmesnika
+## Implementacijo uporabniškega vmesnika [(TC-77)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-77)
 
 Za naš projekt smo uporabili `Jetpack Compose` za izdelavo namizne aplikacije z grafičnim vmesnikom. Cilj je bil izdelati uporabniški vmesnik, ki bo služil kot upravljavec podatkovne baze. V tem delu projekta še nismo imeli funkcionalnosti za upravljanje podatkovne baze preko spletnih storitev, zato smo uporabljali lokalne spremenljivke za prikazovanje in urejanje podatkov.
 
@@ -489,7 +489,9 @@ fun generateData(amount: Int, rangeStart: Int, rangeEnd: Int, dataType: String):
 }
 ```
 
-# Integracija [(TC-78)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-78)
+# Integracija
+
+## Integracija z ostalimi predmeti [(TC-78)](https://turing-complete.atlassian.net/jira/software/projects/TC/boards/1/timeline?selectedIssue=TC-78)
 
 V zadnjem delu projekta smo integrirali funkcionalnosti za upravljanje z bazo podatkov preko spletne storitve. Uporabili smo knjižnico `OkHttp` za komunikacijo z našo `RESTful` spletno storitvijo, kar nam je omogočilo pošiljanje `HTTP` zahtev za pridobivanje, dodajanje in posodabljanje podatkov. Spodaj imamo bomo podrobno opisan postopek implementacije teh funkcij in njihove integracije v uporabniški vmesnik.
 
